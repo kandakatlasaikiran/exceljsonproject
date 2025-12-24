@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Sai",
+    "email": "Sai@google.com",
+    "role": "Developer",
+    "department": "Engineering"
+  },
+  {
+    "name": "Kiran",
+    "email": "kiran@google.com",
+    "role": "Designer",
+    "department": "Design"
+  },
+  {
+    "name": "Amit",
+    "email": "amit@google.com",
+    "role": "Manager",
+    "department": "Operations"
+  }
+]

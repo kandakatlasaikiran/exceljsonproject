@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel & JSON Converter</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <!-- Progress Steps -->
+        <div class="progress-container">
+            <div class="step active" id="step1">
+                <div class="step-circle">1</div>
+                <span class="step-text">Input Data</span>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step" id="step2">
+                <div class="step-circle">2</div>
+                <span class="step-text">Convert</span>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step" id="step3">
+                <div class="step-circle">3</div>
+                <span class="step-text">Download</span>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-container">
+            <button class="tab-button active" onclick="switchTab('json-to-excel')">JSON to Excel</button>
+            <button class="tab-button" onclick="switchTab('excel-to-json')">Excel to JSON</button>
+        </div>
+
+        <!-- JSON to Excel Tab -->
+        <div id="json-to-excel" class="tab-content active">
+            <h2>Paste or type your JSON data:</h2>
+            <textarea id="jsonInput" placeholder='[
+  {
+    "name": "Sai",
+    "email": "Sai@google.com",
+    "role": "Developer"
+  },
+  {
+    "name": "kiran",
+    "email": "kiran@google.com",
+    "role": "Designer"
+  }
+]'></textarea>
+            
+            <div class="button-group">
+                <button class="btn-secondary" onclick="loadSampleData()">Load Sample Data</button>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary" onclick="convertJsonToExcel()">Convert to Excel</button>
+                <button class="btn-danger" onclick="clearJsonInput()">Clear</button>
+            </div>
+        </div>
+
+        <!-- Excel to JSON Tab -->
+        <div id="excel-to-json" class="tab-content">
+            <h2>Upload Excel or JSON File:</h2>
+            
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" accept=".xlsx,.xls,.json" style="display: none;" onchange="handleFileSelect(event)">
+                <div class="upload-content">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Click to upload or drag and drop</p>
+                    <p class="file-info">Supported: .xlsx, .xls, .json</p>
+                </div>
+            </div>
+
+            <div id="fileInfo" class="file-info-box" style="display: none;">
+                <p><strong>File:</strong> <span id="fileName"></span></p>
+                <p><strong>Type:</strong> <span id="fileType"></span></p>
+                <p><strong>Size:</strong> <span id="fileSize"></span></p>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary" id="convertFileBtn" onclick="convertFile()" style="display: none;">Convert & Download</button>
+                <button class="btn-danger" onclick="clearFile()">Clear</button>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="statusMessage" class="status-message"></div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
